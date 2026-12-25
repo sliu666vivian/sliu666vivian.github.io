@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 235" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <g id="leaf" stroke="#84524c" stroke-width="1.1">
+  <path fill="#f5ded2" d="M0 0Q-13-12-8-26Q-4-38-4-44C2-35 16-19 0 0Z"/>
+  <path d="M0 0Q1-24-3-39M0-10L-6-19M0-16L5-24M-1-22L-6-29M0-6L4-11"/>
+ </g>
+ <g id="petal" stroke="#aa4f54" stroke-width="1">
+  <path d="M0 2C-9 0-21-10-19-23Q-17-35-6-35Q-2-35 0-30C3-34 4-36 10-34C24-29 20-8 0 2Z"/>
+  <path d="M0 1Q-3-10-9-17M0 0L0-20M0 1Q5-13 11-19M-3-5L-12-11M3-6L13-13" stroke-width=".8" opacity=".7"/>
+ </g>
+ <g id="b">
+  <use href="#petal"/><use href="#petal" transform="rotate(72) scale(.98 1.03)"/><use href="#petal" transform="rotate(144) scale(1 .96)"/><use href="#petal" transform="rotate(216) scale(1 1.04)"/><use href="#petal" transform="rotate(288)"/>
+  <circle fill="#f8e4bb" stroke="#a34d4d" r="5"/>
+  <path d="M0 0L-5-10M0 0L6-11M0 0L10-3M0 0L10 5M0 0L1 10M0 0L-8 8M0 0L-11-2" stroke="#913f45"/>
+  <g fill="#913f45"><circle cx="-5" cy="-10" r="1.5"/><circle cx="6" cy="-11" r="1.6"/><circle cx="10" cy="-3" r="1.4"/><circle cx="10" cy="5" r="1.6"/><circle cx="1" cy="10" r="1.5"/><circle cx="-8" cy="8" r="1.6"/><circle cx="-11" cy="-2" r="1.7"/></g>
+ </g>
+ <g id="bud" stroke="#9b4851" stroke-width="1.2"><path fill="#efa99e" d="M0 0C-15-13-4-26 0-23Q13-20 0 0Z"/><path d="M0 0Q-5-11 3-21M0 0L-7-10M0 0L7-11"/></g>
+</defs>
+<path d="M6 228C65 211 86 187 116 132S147 65 157 26C152 71 144 83 120 134S64 217 6 228" fill="#874b41"/>
+<g stroke="#874b41" stroke-width="1.5"><path d="M150 59Q153 46 180 44M130 103Q134 85 120 62M112 145Q132 119 178 115M66 197Q104 171 83 109M96 172Q101 158 136 171T184 175M48 209Q76 190 48 166M114 137Q134 115 153 87"/></g>
+<use href="#leaf" transform="translate(146 72) rotate(47) scale(.78)"/><use href="#leaf" transform="translate(84 182) rotate(-46)"/><use href="#leaf" transform="translate(85 185) rotate(109) scale(1.13)"/><use href="#leaf" transform="translate(122 134) rotate(83)"/><use href="#leaf" transform="translate(135 98) rotate(-24) scale(.86)"/><use href="#leaf" transform="translate(58 196) rotate(-63) scale(.73)"/>
+<use href="#bud" transform="translate(156 31) rotate(28) scale(.86)"/><use href="#bud" transform="translate(174 45) rotate(70) scale(.72)"/><use href="#bud" transform="translate(123 73) rotate(-25) scale(.74)"/><use href="#bud" transform="translate(177 115) rotate(63) scale(.88)"/><use href="#bud" transform="translate(83 116) rotate(-16) scale(.9)"/><use href="#bud" transform="translate(177 176) rotate(69) scale(.7)"/>
+<use href="#b" transform="translate(154 87) rotate(22) scale(.75)" fill="#ffe1d7"/><use href="#b" transform="translate(48 168) rotate(-19) scale(.7)" fill="#f9c4bb"/><use href="#b" transform="translate(139 164) rotate(18) scale(.83)" fill="#ffebda"/><use href="#b" transform="translate(102 134) rotate(-12) scale(1.08)" fill="#ffd7ca"/>
+</svg>
