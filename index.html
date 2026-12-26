@@ -12,8 +12,8 @@
   <meta property="og:description" content="Research on clinical trial reporting and evidence synthesis at the University of Illinois Urbana-Champaign.">
   <meta property="og:type" content="profile">
   <link rel="icon" href="assets/bloom.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=6595f4419d">
+  <script src="site.js?v=bc50523e89" defer></script>
 </head>
 <body id="top">
 <a href="#about" class="skip">Skip to content</a>
@@ -24,7 +24,7 @@
 </svg>
 <header><div class="wrap bar">
   <a class="brand" href="#top"><img width="31" height="31" alt="" src="assets/bloom.svg">Shiwei Liu</a>
-  <nav aria-label="Main"><a href="#about" aria-current="location">About</a><a href="#research">Research</a><a href="#work">Publications</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#about" aria-current="location">About</a><a href="#research">Research</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main>
 <section id="about" class="wrap intro" aria-label="About">
@@ -32,17 +32,20 @@
     <div class="eyebrow"><span></span>University of Illinois Urbana-Champaign</div>
     <h1>Shiwei Liu</h1>
     <p class="role">PhD Student in Information Science</p>
+    <p class="lead">I use natural language processing to study what clinical trial reports tell us and what they leave out. I build tools that help reviewers find evidence and compare results across studies.</p>
+    <div class="quick">
+      <a class="write" href="mailto:shiweil2@illinois.edu"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</a>
+      <a href="https://scholar.google.com/citations?user=eMsaUKUAAAAJ&amp;hl=en">
+        <svg class="cap" aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zM5 12v6q7 5 14 0v-6M22 10v7"/></svg>Google Scholar</a>
+    </div>
   </div>
   <div class="portrait">
     <img class="photo" src="assets/portrait.webp" width="1080" height="1938" alt="Shiwei Liu in a sun hat beside a turquoise hot spring" fetchpriority="high">
     <img class="sprig" src="assets/branch.svg" alt="">
   </div>
   <div class="bio">
-    <p>Why do clinical trials of the same treatment sometimes reach different conclusions? I build natural language processing tools that help reviewers compare patient groups, check how researchers measured outcomes, and spot gaps in trial reports.</p>
-    <p>I work with my advisor, <a href="https://ischool.illinois.edu/people/halil-kilicoglu">Prof. Halil Kilicoglu</a>, in the <a href="https://kilicogluh.github.io/lab/">scienceNLP lab</a> at the <a href="https://ischool.illinois.edu/">School of Information Sciences</a>, where I earned my master’s degree in 2025. I previously worked with <a href="https://ischool.wisc.edu/staff/schneider-jodi/">Prof. Jodi Schneider</a> on AMResources, a catalog of argument mining datasets.</p>
-    <div class="profiles" aria-label="Academic profiles">
-      <a href="https://scholar.google.com/citations?user=eMsaUKUAAAAJ&amp;hl=en">
-        <svg class="cap" aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zM5 12v6q7 5 14 0v-6M22 10v7"/></svg>Google Scholar</a>
+    <p>I work with my advisor, <a href="https://ischool.illinois.edu/people/halil-kilicoglu">Prof. Halil Kilicoglu</a>, in the <a href="https://kilicogluh.github.io/lab/">scienceNLP lab</a> at the <a href="https://ischool.illinois.edu/">Illinois iSchool</a>, where I earned my master’s in 2025. I previously worked with <a href="https://ischool.wisc.edu/staff/schneider-jodi/">Prof. Jodi Schneider</a> on <a href="https://aclanthology.org/2026.argmining-1.5/">AMResources</a>, a catalog of argument mining datasets.</p>
+    <div class="profiles" aria-label="More profiles">
       <a href="https://orcid.org/0009-0006-9382-1538">ORCID<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a href="https://openreview.net/profile?id=~Shiwei_Liu6">OpenReview<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a href="https://github.com/sliu666vivian">GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -50,32 +53,60 @@
   </div>
 </section>
 <section class="research" id="research"><div class="wrap">
-  <h2>Research interests</h2>
+  <div class="feature">
+    <div class="story">
+      <div class="eyebrow"><span></span>Featured research &nbsp;·&nbsp; First author</div>
+      <h2>Can AI find the sentence that matters?</h2>
+      <p>Did the authors explain how they assigned patients to groups? A reviewer needs both an answer and the sentence that supports it.</p>
+      <p>We compared AI models on 200 clinical trial protocols and reports. Large language models were competitive at screening entire documents. Fine-tuned biomedical models did better at finding the exact sentences.</p>
+      <a class="read" href="https://www.wcri2007.org/downloads/former-conferences/9th-wcri-2026-vancouver/proceedings-6/839-abstract-book-final/file#page=124">Read the conference abstract <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="credit">World Conference on Research Integrity · 2026</div>
+    </div>
+    <figure aria-labelledby="chart-title">
+      <figcaption id="chart-title">Three fine-tuned models</figcaption>
+      <div class="sub">F1 scores on the combined SPIRIT and CONSORT checklist</div>
+      <div class="switch" role="group" aria-label="Choose a task" hidden>
+        <button type="button" aria-pressed="true" data-level="sentence">Find sentences</button>
+        <button type="button" aria-pressed="false" data-level="article">Check articles</button>
+      </div>
+      <div class="scores" role="group" aria-label="Sentence-level F1 scores">
+        <div class="score best" data-sentence="0.742" data-article="0.865"><span>PubMedBERT</span><b>0.742</b><div class="track"><i style="width:74.2%"></i></div></div>
+        <div class="score" data-sentence="0.729" data-article="0.879"><span>BioLinkBERT-Large</span><b>0.729</b><div class="track"><i style="width:72.9%"></i></div></div>
+        <div class="score" data-sentence="0.708" data-article="0.856"><span>DeBERTa-v3-Large</span><b>0.708</b><div class="track"><i style="width:70.8%"></i></div></div>
+      </div>
+      <div class="legend">F1 balances precision and recall. Scores range from 0 to 1, with 1 the best possible score.</div>
+      <p id="takeaway" role="status">Of these three models, PubMedBERT scored highest at locating individual sentences.</p>
+    </figure>
+  </div>
+
   <div class="topics">
     <article>
       <svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#fce0d8" d="M13 7h26l9 10v32H13Z"/><path fill="#fffaf5" d="M8 3h25l10 10v34H8Z"/><path d="M33 3v10h10M15 14h11M15 22h16M15 28h13M15 34h7"/><circle fill="#f5c5b8" cx="39" cy="38" r="13"/><path d="m33 38 4 4 8-9"/></svg>
       <h3>Clinical trial reporting</h3>
-      <p>I test whether language models can locate the sentences that show how a trial met specific reporting guidelines.</p>
+      <p>How do researchers evaluate AI tools that check trial reports against reporting guidelines?</p>
+      <a class="read" href="https://doi.org/10.12688/f1000research.179775.2">Study protocol <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
       <svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#fce0d8" d="M3 16h24v32H3Z"/><path fill="#fffaf5" d="M10 10h24v32H10Z"/><path fill="#fffaf5" d="M17 4h24v32H17Z"/><path d="M22 10h13M22 16h9M22 22h6"/><circle fill="#fce0d8" cx="35" cy="32" r="12"/><path d="M29 32h12m-6-6v12M44 41l9 10-3 3-10-10Z"/></svg>
       <h3>Evidence synthesis</h3>
-      <p>I develop methods to find relevant studies for systematic reviews and identify where their findings disagree.</p>
+      <p>Why do clinical trials of the same treatment sometimes reach different conclusions?</p>
+      <a class="read" href="https://pubmed.ncbi.nlm.nih.gov/43060237/">Preprint <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
     <article>
       <svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#fce0d8" d="M20 17h30q3 0 3 3v20q0 3-3 3h-4v9l-11-9H20Z"/><path fill="#fffaf5" d="M6 5h31q3 0 3 3v20q0 3-3 3H20L9 41V31H6q-3 0-3-3V8q0-3 3-3Z"/><path d="M14 13h-4v10h4m15-10h4v10h-4M16 18h11M26 37h20"/></svg>
       <h3>Biomedical annotation</h3>
-      <p>I study how disagreements between AI annotators can flag ambiguous passages for human experts to review.</p>
+      <p>Can disagreement between AI annotators flag passages that need a human expert’s judgment?</p>
+      <a class="read" href="https://openreview.net/forum?id=2XWJ3DNJTF">Poster abstract <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </article>
   </div>
 </div></section>
 <section id="work" class="wrap works">
   <h2>Selected work</h2>
   <div class="filters" role="group" aria-label="Filter selected work" hidden>
-    <button data-type="all" aria-pressed="true">All</button>
-    <button data-type="paper" aria-pressed="false">Papers</button>
-    <button data-type="preprint" aria-pressed="false">Preprints</button>
-    <button data-type="presentation" aria-pressed="false">Talks &amp; posters</button>
+    <button data-type="all" aria-pressed="true">All <span>8</span></button>
+    <button data-type="paper" aria-pressed="false">Papers <span>3</span></button>
+    <button data-type="preprint" aria-pressed="false">Preprints <span>2</span></button>
+    <button data-type="presentation" aria-pressed="false">Talks &amp; posters <span>3</span></button>
   </div>
   <span id="count" class="sr" role="status"></span>
   <div class="list">
@@ -83,8 +114,9 @@
       <time>2026</time>
       <div>
         <div class="venue">medRxiv · Preprint</div>
-        <h3><a href="https://pubmed.ncbi.nlm.nih.gov/43060237/">Detecting Contradictory Evidence on Drug-Disease Associations at Scale<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+        <h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13779372/">Detecting Contradictory Evidence on Drug-Disease Associations at Scale<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
         <p>Mengfei Lan, Joe Menke, <strong>Shiwei Liu</strong>, Zhiyong Lu, Halil Kilicoglu</p>
+        <a class="read secondary" href="https://pubmed.ncbi.nlm.nih.gov/43060237/">PubMed <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </article>
     <article data-kind="paper">
@@ -101,6 +133,7 @@
         <div class="venue">ArgMining · Workshop paper</div>
         <h3><a href="https://aclanthology.org/2026.argmining-1.5/">AMResources: Cataloging Argument Mining Datasets<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
         <p>Dexter Williams, <strong>Shiwei Liu</strong>, Manfred Stede, Henning Wachsmuth, Jodi Schneider</p>
+        <a class="read secondary" href="https://aclanthology.org/2026.argmining-1.5.pdf">Paper PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </article>
     <article data-kind="preprint">
@@ -109,6 +142,7 @@
         <div class="venue">arXiv · Preprint</div>
         <h3><a href="https://arxiv.org/abs/2606.06717">ShallowBench: Benchmarking Generative Drug Design Models on Shallow-Pocket Targets<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
         <p>Saket Reddy, <strong>Shiwei Liu</strong></p>
+        <a class="read secondary" href="https://arxiv.org/pdf/2606.06717">Preprint PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </article>
     <article data-kind="presentation">
@@ -139,8 +173,9 @@
       <time>2025</time>
       <div>
         <div class="venue">AAAI · Conference paper</div>
-        <h3><a href="https://arxiv.org/abs/2412.12575">SIDE: Socially Informed Drought Estimation Toward Understanding Societal Impact Dynamics of Environmental Crisis<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+        <h3><a href="https://ojs.aaai.org/index.php/AAAI/article/download/35057/37212">SIDE: Socially Informed Drought Estimation Toward Understanding Societal Impact Dynamics of Environmental Crisis<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
         <p>Lanyu Shang, Bozhang Chen, <strong>Shiwei Liu</strong>, Yang Zhang, Ruohan Zong, Anav Vora, Ximing Cai, Na Wei, Dong Wang</p>
+        <a class="read secondary" href="https://arxiv.org/abs/2412.12575">arXiv <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </article>
   </div>

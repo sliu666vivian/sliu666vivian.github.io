@@ -1,5 +1,9 @@
 const filters = document.querySelector('.filters');
 const items = [...document.querySelectorAll('[data-kind]')];
+for (const filter of filters.children) {
+  const type = filter.dataset.type;
+  filter.querySelector('span').textContent = items.filter(item => type === 'all' || item.dataset.kind === type).length;
+}
 filters.hidden = false;
 filters.addEventListener('click', event => {
   const selected = event.target.closest('[data-type]');
@@ -39,4 +43,29 @@ button.addEventListener('click', async () => {
   }
   clearTimeout(timeout);
   timeout = setTimeout(() => { feedback.textContent = ''; }, 3200);
+});
+
+const taskSwitch = document.querySelector('.switch');
+const resultRows = Array.from(document.querySelectorAll('.score'));
+taskSwitch.hidden = false;
+taskSwitch.addEventListener('click', event => {
+  const control = event.target.closest('[data-level]');
+  if (!control) return;
+  const task = control.dataset.level;
+  const max = Math.max(...resultRows.map(row => Number(row.dataset[task])));
+  for (const button of taskSwitch.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', control === button);
+  }
+  for (const row of resultRows) {
+    const result = row.dataset[task];
+    row.querySelector('b').textContent = result;
+    row.querySelector('i').style.width = (100 * Number(result)) + '%';
+    row.classList.toggle('best', Number(result) === max);
+  }
+  const sentence = task === 'sentence';
+  document.querySelector('.scores').setAttribute('aria-label',
+    sentence ? 'Sentence-level F1 scores' : 'Article-level F1 scores');
+  document.getElementById('takeaway').textContent = sentence
+    ? 'Of these three models, PubMedBERT scored highest at locating individual sentences.'
+    : 'Of these three models, BioLinkBERT-Large scored highest at checking whole articles for required details.';
 });
